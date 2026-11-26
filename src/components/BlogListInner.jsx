@@ -38,8 +38,14 @@ const formatDate = (dateValue) => {
 };
 
 const BlogListInner = ({ posts = defaultPosts }) => {
-  const mainPosts = posts.slice(0, 3);
+  const mainPosts = posts;
   const recentPosts = posts.slice(0, 3);
+  const categories = Object.entries(
+    posts.reduce((acc, post) => {
+      if (post.tag) acc[post.tag] = (acc[post.tag] || 0) + 1;
+      return acc;
+    }, {})
+  );
 
   return (
     <section className='blog-main cm-details'>
@@ -98,36 +104,6 @@ const BlogListInner = ({ posts = defaultPosts }) => {
                 </div>
               </div>
             ))}
-            <div
-              className='pagination-wrapper'
-              data-aos='fade-up'
-              data-aos-duration={1000}
-              data-aos-delay={100}
-            >
-              <ul className='pagination main-pagination'>
-                <li>
-                  <button>
-                    <i className='fa-solid fa-angles-left' />
-                  </button>
-                </li>
-                <li>
-                  <Link href='/data-evidence'>1</Link>
-                </li>
-                <li>
-                  <Link href='/data-evidence' className='active'>
-                    2
-                  </Link>
-                </li>
-                <li>
-                  <Link href='/data-evidence'>3</Link>
-                </li>
-                <li>
-                  <button>
-                    <i className='fa-solid fa-angles-right' />
-                  </button>
-                </li>
-              </ul>
-            </div>
           </div>
           <div className='col-12 col-xl-4'>
             <div className='blog-main__sidebar'>
@@ -254,26 +230,12 @@ const BlogListInner = ({ posts = defaultPosts }) => {
                     <h5>Categories</h5>
                   </div>
                   <div className='cm-categories'>
-                    <Link href='/data-evidence'>
-                      <span>Donation</span>
-                      <span>05</span>
-                    </Link>
-                    <Link href='/data-evidence'>
-                      <span>Charity</span>
-                      <span>02</span>
-                    </Link>
-                    <Link href='/data-evidence'>
-                      <span>Volunteer</span>
-                      <span>09</span>
-                    </Link>
-                    <Link href='/data-evidence'>
-                      <span>Health</span>
-                      <span>07</span>
-                    </Link>
-                    <Link href='/data-evidence'>
-                      <span>Education</span>
-                      <span>04</span>
-                    </Link>
+                    {categories.map(([tag, count]) => (
+                      <Link href='/data-evidence' key={tag}>
+                        <span>{tag}</span>
+                        <span>{String(count).padStart(2, "0")}</span>
+                      </Link>
+                    ))}
                   </div>
                 </div>
                 <div

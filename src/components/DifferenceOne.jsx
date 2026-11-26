@@ -3,11 +3,12 @@ import Link from "next/link";
 import React, { useRef } from "react";
 import Slider from "react-slick";
 
+// Each card gets its own accent colour (see .difference__single-* in _difference.scss).
 const cardStyles = [
-  { bg: "bg-one.webp", variant: "difference__single-first" },
-  { bg: "bg-two.webp", variant: "difference__single-second" },
-  { bg: "bg-three.webp", variant: "difference__single-third" },
-  { bg: "bg-four.webp", variant: "difference__single-fourth" },
+  { variant: "difference__single-first" },
+  { variant: "difference__single-second" },
+  { variant: "difference__single-third" },
+  { variant: "difference__single-fourth" },
 ];
 
 const defaultInterventions = [
@@ -117,12 +118,7 @@ const DifferenceOne = ({
                       return (
                         <div className='swiper-slide px-2' key={item.id || index}>
                           <div className='difference__single-wrapper'>
-                            <div
-                              className={`difference__single ${style.variant}`}
-                              style={{
-                                backgroundImage: `url(/assets/images/difference/${style.bg})`,
-                              }}
-                            >
+                            <div className={`difference__single ${style.variant}`}>
                               <div className='difference__single-thumb'>
                                 <i className={item.icon} />
                               </div>

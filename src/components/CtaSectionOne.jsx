@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import VideoModal from "./VideoModal";
 const defaultCta = {
-  careersLabel: "Careers, internships & volunteering",
+  careersLabel: "Careers & internships",
   careersTitle: "Want to join our team?",
   partnerLabel: "Governments, funders & communities",
   partnerTitle: "Ready to partner with us?",
@@ -35,8 +35,8 @@ const CtaSectionOne = ({ ctaSection = defaultCta, showVideo = false }) => {
                   <div className='cta-s'>
                     <Link
                       href='/careers'
-                      aria-label='become a volunteer'
-                      title='become a volunteer'
+                      aria-label='careers and internships'
+                      title='careers and internships'
                       className='btn--tertiary'
                     >
                       Contact Now

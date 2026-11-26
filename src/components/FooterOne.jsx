@@ -264,6 +264,9 @@ const FooterOne = async ({ settings }) => {
                       <Link href='/privacy-policy'>Privacy Policy</Link>
                     </li>
                     <li>
+                      <Link href='/safeguarding-commitment'>Safeguarding</Link>
+                    </li>
+                    <li>
                       <Link href='/privacy-policy'>Cookie Settings</Link>
                     </li>
                   </ul>

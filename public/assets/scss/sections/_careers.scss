@@ -1,0 +1,82 @@
+// Careers / Our People page
+.careers {
+  padding: 100px 0px;
+
+  .section__header {
+    margin-bottom: 50px;
+    p {
+      margin-top: 16px;
+    }
+  }
+
+  .careers__value {
+    height: 100%;
+    padding: 36px 28px;
+    border-radius: 20px;
+    background-color: #f4f8f6;
+    border-top: 5px solid var(--secondary-color);
+    text-align: center;
+    transition: var(--transition);
+
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: 0px 16px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    h5 {
+      font-weight: 800;
+      color: var(--secondary-color);
+      margin-top: 20px;
+    }
+
+    p {
+      margin-top: 12px;
+      color: #3d3d3d;
+    }
+  }
+
+  .careers__value-icon {
+    @include box(76px);
+    margin-inline: auto;
+    background-color: var(--secondary-color);
+    i {
+      font-size: 36px;
+      color: var(--white);
+    }
+  }
+
+  .careers__values > div:nth-child(even) .careers__value {
+    border-top-color: var(--base-color);
+    .careers__value-icon {
+      background-color: var(--base-color);
+    }
+  }
+
+  .careers__culture {
+    margin-top: 60px;
+    p + p {
+      margin-top: 16px;
+    }
+    .careers__invite {
+      font-weight: 700;
+      color: var(--secondary-color);
+    }
+  }
+
+  .careers__opportunities {
+    margin-top: 60px;
+  }
+
+  .careers__card {
+    height: 100%;
+    padding: 32px 28px;
+    border-radius: 17px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+
+    h4 {
+      font-weight: 800;
+      color: var(--secondary-color);
+      margin-bottom: 12px;
+    }
+  }
+}

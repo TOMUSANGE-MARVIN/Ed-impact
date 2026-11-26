@@ -225,7 +225,7 @@ async function seed() {
           'Your research and technical expertise strengthen the evidence behind our work, co-authoring studies, shaping policy dialogue, and helping translate evidence into practice across Africa.',
       },
       ctaSection: {
-        careersLabel: 'Careers, internships & volunteering',
+        careersLabel: 'Careers & internships',
         careersTitle: 'Want to join our team?',
         partnerLabel: 'Governments, funders & communities',
         partnerTitle: 'Ready to partner with us?',
@@ -381,7 +381,7 @@ async function seed() {
       openPositionsText:
         "We don't have any open positions right now. Check back soon, or email us your CV and we'll reach out when a role matching your experience opens up.",
       internshipsText:
-        "We welcome enquiries from early-career professionals and volunteers interested in education systems reform. Get in touch and we'll reach out when an opportunity fits.",
+        "We welcome enquiries from early-career professionals interested in education systems reform. Get in touch and we'll reach out when an opportunity fits.",
       diversityText:
         'Guided by Ubuntu, we are committed to equal opportunity and inclusive hiring, building a team as diverse as the communities we serve.',
     },
@@ -545,7 +545,7 @@ async function seed() {
     },
     {
       quote: 'Because our voice shaped how the programme was designed, it respects how our community works, and that is why the changes we made together have lasted.',
-      name: 'SMC Chair',
+      name: 'School Management Committee (SMC) Chair',
       role: 'SMC, Isingiro',
       order: 3,
     },

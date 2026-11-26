@@ -142,7 +142,7 @@ export const HomePage: GlobalConfig = {
       name: 'ctaSection',
       label: 'Two-Column CTA Section',
       fields: [
-        { name: 'careersLabel', type: 'text', defaultValue: 'Careers, internships & volunteering' },
+        { name: 'careersLabel', type: 'text', defaultValue: 'Careers & internships' },
         { name: 'careersTitle', type: 'text', defaultValue: 'Want to join our team?' },
         { name: 'partnerLabel', type: 'text', defaultValue: 'Governments, funders & communities' },
         { name: 'partnerTitle', type: 'text', defaultValue: 'Ready to partner with us?' },

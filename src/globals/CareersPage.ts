@@ -39,7 +39,7 @@ export const CareersPage: GlobalConfig = {
       name: 'internshipsText',
       type: 'textarea',
       defaultValue:
-        "We welcome enquiries from early-career professionals and volunteers interested in education systems reform. Get in touch and we'll reach out when an opportunity fits.",
+        "We welcome enquiries from early-career professionals interested in education systems reform. Get in touch and we'll reach out when an opportunity fits.",
     },
     {
       name: 'diversityText',

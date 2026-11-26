@@ -116,7 +116,7 @@ const HeaderOne = ({ settings }) => {
                         </li>
                         <li
                           className={`navbar__item navbar__item--has-children nav-fade ${
-                            ["/about-us", "/careers"].includes(pathname) ||
+                            ["/about-us"].includes(pathname) ||
                             pathname.startsWith("/leadership-board")
                               ? "active"
                               : ""
@@ -146,13 +146,6 @@ const HeaderOne = ({ settings }) => {
                             </li>
                             <li>
                               <Link href='/leadership-board#wider-team'>Team</Link>
-                            </li>
-                            <li
-                              className={
-                                ["/careers"].includes(pathname) ? "active" : ""
-                              }
-                            >
-                              <Link href='/careers'>Careers &amp; Volunteering</Link>
                             </li>
                           </ul>
                         </li>
@@ -267,6 +260,13 @@ const HeaderOne = ({ settings }) => {
                           } `}
                         >
                           <Link href='/blogs'>Blogs</Link>
+                        </li>
+                        <li
+                          className={`navbar__item nav-fade ${
+                            ["/careers"].includes(pathname) ? "active" : ""
+                          } `}
+                        >
+                          <Link href='/careers'>Careers</Link>
                         </li>
                         <li
                           className={`navbar__item nav-fade ${

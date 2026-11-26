@@ -19,8 +19,15 @@ const formatDate = (dateValue) => {
 
 const BlogGridInner = ({ posts = defaultPosts }) => {
   const basePosts = posts.length ? posts : defaultPosts;
-  const gridPosts = Array.from({ length: 8 }, (_, i) => basePosts[i % basePosts.length]);
+  // Show each post once (previously the grid cycled the same posts to fill 8 slots).
+  const gridPosts = basePosts;
   const recentPosts = basePosts.slice(0, 3);
+  const categories = Object.entries(
+    basePosts.reduce((acc, post) => {
+      if (post.tag) acc[post.tag] = (acc[post.tag] || 0) + 1;
+      return acc;
+    }, {})
+  );
 
   return (
     <section className='blog-main blog cm-details'>
@@ -87,39 +94,6 @@ const BlogGridInner = ({ posts = defaultPosts }) => {
                   </div>
                 </div>
               ))}
-            </div>
-            <div className='row'>
-              <div className='col-12'>
-                <div
-                  className='pagination-wrapper'
-                  data-aos='fade-up'
-                  data-aos-duration={1000}
-                >
-                  <ul className='pagination main-pagination'>
-                    <li>
-                      <button>
-                        <i className='fa-solid fa-angles-left' />
-                      </button>
-                    </li>
-                    <li>
-                      <Link href='/data-evidence'>1</Link>
-                    </li>
-                    <li>
-                      <Link href='/data-evidence' className='active'>
-                        2
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href='/data-evidence'>3</Link>
-                    </li>
-                    <li>
-                      <button>
-                        <i className='fa-solid fa-angles-right' />
-                      </button>
-                    </li>
-                  </ul>
-                </div>
-              </div>
             </div>
           </div>
           <div className='col-12 col-xl-4'>
@@ -247,26 +221,12 @@ const BlogGridInner = ({ posts = defaultPosts }) => {
                     <h5>Categories</h5>
                   </div>
                   <div className='cm-categories'>
-                    <Link href='/data-evidence'>
-                      <span>Donation</span>
-                      <span>05</span>
-                    </Link>
-                    <Link href='/data-evidence'>
-                      <span>Charity</span>
-                      <span>02</span>
-                    </Link>
-                    <Link href='/data-evidence'>
-                      <span>Volunteer</span>
-                      <span>09</span>
-                    </Link>
-                    <Link href='/data-evidence'>
-                      <span>Health</span>
-                      <span>07</span>
-                    </Link>
-                    <Link href='/data-evidence'>
-                      <span>Education</span>
-                      <span>04</span>
-                    </Link>
+                    {categories.map(([tag, count]) => (
+                      <Link href='/blogs' key={tag}>
+                        <span>{tag}</span>
+                        <span>{String(count).padStart(2, "0")}</span>
+                      </Link>
+                    ))}
                   </div>
                 </div>
                 <div

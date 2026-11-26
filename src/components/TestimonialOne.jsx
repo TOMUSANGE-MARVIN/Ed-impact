@@ -19,7 +19,7 @@ const defaultTestimonials = [
   {
     quote:
       "Because our voice shaped how the programme was designed, it respects how our community works, and that is why the changes we made together have lasted.",
-    name: "SMC Chair",
+    name: "School Management Committee (SMC) Chair",
     role: "SMC, Isingiro",
   },
 ];
