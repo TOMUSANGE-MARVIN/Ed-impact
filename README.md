@@ -2,7 +2,21 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 
 ## Getting Started
 
-First, run the development server:
+Configure Payload's secret before starting the application. Generate a strong key:
+
+```bash
+openssl rand -base64 32
+```
+
+Put the generated value in the root `.env.local` file:
+
+```env
+PAYLOAD_SECRET=replace-with-the-generated-value
+```
+
+Keep this value private and stable; changing it can invalidate existing Payload sessions. For deployment, configure `PAYLOAD_SECRET` as a **runtime** environment variable in your hosting platform. Do not use the Dockerfile's build-time placeholder as the production secret.
+
+Then, run the development server:
 
 ```bash
 npm run dev

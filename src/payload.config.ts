@@ -23,6 +23,11 @@ import { CareersPage } from './globals/CareersPage'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
+const payloadSecret = process.env.PAYLOAD_SECRET?.trim()
+
+if (!payloadSecret) {
+  throw new Error('PAYLOAD_SECRET is required. Set it in your environment before starting Payload.')
+}
 
 export default buildConfig({
   // Left unset in production (no NEXT_PUBLIC_SERVER_URL configured), Payload
@@ -41,7 +46,7 @@ export default buildConfig({
   },
   collections: [Users, Media, TeamMembers, Programs, Interventions, Testimonials, Posts, Faqs, Reports, LegacyDocuments, Partners],
   globals: [SiteSettings, HomePage, AboutPage, CareersPage],
-  secret: process.env.PAYLOAD_SECRET || '',
+  secret: payloadSecret,
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
