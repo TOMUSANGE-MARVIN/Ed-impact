@@ -160,6 +160,12 @@
       margin-bottom: 6px;
     }
     input,
+    select {
+      min-height: 60px;
+    }
+
+    input,
+    select,
     textarea {
       width: 100%;
       padding: 14px 18px;

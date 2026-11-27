@@ -3,12 +3,7 @@
 import { useActionState, useState } from "react";
 import { submitDonation } from "@/app/(frontend)/donate/actions";
 
-const presets = {
-  UGX: [50000, 100000, 250000, 500000],
-  USD: [25, 50, 100, 250],
-  GBP: [20, 50, 100, 250],
-  EUR: [25, 50, 100, 250],
-};
+const currencies = ["UGX", "USD", "GBP", "EUR"];
 
 const format = (currency, amount) => `${currency} ${Number(amount).toLocaleString("en-US")}`;
 
@@ -16,10 +11,7 @@ const DonateForm = ({ email = "info@edimpactafrica.org" }) => {
   const [state, formAction, pending] = useActionState(submitDonation, null);
   const [currency, setCurrency] = useState("UGX");
   const [frequency, setFrequency] = useState("one-off");
-  const [amount, setAmount] = useState(presets.UGX[1]);
-  const [custom, setCustom] = useState("");
-
-  const chosenAmount = custom || amount;
+  const [amount, setAmount] = useState("");
 
   if (state?.ok) {
     return (
@@ -61,55 +53,43 @@ const DonateForm = ({ email = "info@edimpactafrica.org" }) => {
       </div>
 
       <div className='donate-form__group'>
-        <h5>Choose an amount</h5>
-        <div className='donate-form__currency'>
-          <label htmlFor='donateCurrency'>Currency</label>
-          <select
-            id='donateCurrency'
-            name='currency'
-            value={currency}
-            onChange={(e) => {
-              setCurrency(e.target.value);
-              setAmount(presets[e.target.value][1]);
-              setCustom("");
-            }}
-          >
-            {Object.keys(presets).map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </select>
+        <h5>How much would you like to give?</h5>
+        <div className='row gutter-20'>
+          <div className='col-5 col-md-3'>
+            <div className='donate-form__field'>
+              <label htmlFor='donateCurrency'>Currency</label>
+              <select
+                id='donateCurrency'
+                name='currency'
+                value={currency}
+                onChange={(e) => setCurrency(e.target.value)}
+              >
+                {currencies.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+          <div className='col-7 col-md-9'>
+            <div className='donate-form__field'>
+              <label htmlFor='donateAmount'>Amount *</label>
+              <input
+                id='donateAmount'
+                name='amount'
+                type='number'
+                min='1'
+                step='any'
+                inputMode='decimal'
+                required
+                placeholder='Enter your amount'
+                value={amount}
+                onChange={(e) => setAmount(e.target.value)}
+              />
+            </div>
+          </div>
         </div>
-        <div className='donate-form__chips'>
-          {presets[currency].map((value) => (
-            <button
-              type='button'
-              key={value}
-              className={`donate-form__chip ${!custom && amount === value ? "active" : ""}`}
-              onClick={() => {
-                setAmount(value);
-                setCustom("");
-              }}
-              aria-pressed={!custom && amount === value}
-            >
-              {format(currency, value)}
-            </button>
-          ))}
-        </div>
-        <div className='donate-form__field'>
-          <label htmlFor='donateCustom'>Or enter another amount ({currency})</label>
-          <input
-            id='donateCustom'
-            type='number'
-            min='1'
-            inputMode='numeric'
-            placeholder='Other amount'
-            value={custom}
-            onChange={(e) => setCustom(e.target.value)}
-          />
-        </div>
-        <input type='hidden' name='amount' value={chosenAmount} />
       </div>
 
       <div className='donate-form__group'>
@@ -167,7 +147,7 @@ const DonateForm = ({ email = "info@edimpactafrica.org" }) => {
 
       <div className='donate-form__submit'>
         <button type='submit' className='btn--primary' disabled={pending}>
-          {pending ? "Sending..." : `Donate ${chosenAmount ? format(currency, chosenAmount) : ""}`}{" "}
+          {pending ? "Sending..." : `Donate${Number(amount) > 0 ? ` ${format(currency, amount)}` : ""}`}{" "}
           <i className='fa-solid fa-heart' />
         </button>
         <p className='donate-form__note'>
