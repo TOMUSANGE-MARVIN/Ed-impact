@@ -297,10 +297,10 @@ const HeaderOne = ({ settings }) => {
                   <div className='navbar__options'>
                     <div className='navbar__mobile-options '>
                       <Link
-                        href='/partner-with-us'
+                        href='/donate'
                         className='btn--primary d-none d-md-flex'
                       >
-                        Partner With Us <i className='fa-solid fa-arrow-right' />
+                        Donate <i className='fa-solid fa-arrow-right' />
                       </Link>
                     </div>
                     <button
@@ -344,8 +344,8 @@ const HeaderOne = ({ settings }) => {
           <div className='mobile-menu__list' ref={mobileMenuListRef}></div>
 
           <div className='mobile-menu__cta nav-fade d-block d-md-none'>
-            <Link href='/partner-with-us' className='btn--primary '>
-              Partner With Us <i className='fa-solid fa-arrow-right' />
+            <Link href='/donate' className='btn--primary '>
+              Donate <i className='fa-solid fa-arrow-right' />
             </Link>
           </div>
           <div className='mobile-menu__social social nav-fade'>

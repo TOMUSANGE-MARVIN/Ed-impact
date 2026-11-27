@@ -16,6 +16,7 @@ const staticRoutes: Array<[string, number, MetadataRoute.Sitemap[number]['change
   ['/reports-updates', 0.8, 'weekly'],
   ['/about-us', 0.8, 'monthly'],
   ['/partner-with-us', 0.8, 'monthly'],
+  ['/donate', 0.8, 'monthly'],
   ['/our-projects', 0.8, 'monthly'],
   ['/leaders-in-teaching-uganda', 0.7, 'monthly'],
   ['/social-enterprise', 0.7, 'monthly'],

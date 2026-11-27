@@ -16,6 +16,7 @@ import { Faqs } from './collections/Faqs'
 import { Reports } from './collections/Reports'
 import { LegacyDocuments } from './collections/LegacyDocuments'
 import { Partners } from './collections/Partners'
+import { Donations } from './collections/Donations'
 import { SiteSettings } from './globals/SiteSettings'
 import { HomePage } from './globals/HomePage'
 import { AboutPage } from './globals/AboutPage'
@@ -44,7 +45,7 @@ export default buildConfig({
       titleSuffix: '- Ed Impact Africa Foundation CMS',
     },
   },
-  collections: [Users, Media, TeamMembers, Programs, Interventions, Testimonials, Posts, Faqs, Reports, LegacyDocuments, Partners],
+  collections: [Users, Media, TeamMembers, Programs, Interventions, Testimonials, Posts, Faqs, Reports, LegacyDocuments, Partners, Donations],
   globals: [SiteSettings, HomePage, AboutPage, CareersPage],
   secret: payloadSecret,
   typescript: {
